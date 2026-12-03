@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404 - Page Not Found</title>
+<title>404 - Haunted Page</title>
+
 <style>
 * {
     margin: 0;
@@ -13,90 +14,132 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #101827;
+    background: #080506;
     color: #fff;
+    font-family: Georgia, serif;
     min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     text-align: center;
+    overflow: hidden;
     padding: 20px;
 }
 
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at center,
+      rgba(100,0,0,.25), transparent 65%);
+    pointer-events: none;
+}
+
 .container {
-    max-width: 600px;
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.ghost {
+    font-size: 75px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px red);
 }
 
 .error {
-    font-size: 150px;
-    font-weight: 900;
-    color: #60a5fa;
-    line-height: 1;
-    margin-bottom: 20px;
+    font-size: clamp(100px, 23vw, 190px);
+    font-weight: bold;
+    color: #a40000;
+    text-shadow:
+      0 0 10px #ff0000,
+      0 0 30px #8b0000,
+      0 0 60px #ff0000;
+    animation: glitch 2s infinite;
 }
 
 h1 {
-    font-size: 32px;
-    margin-bottom: 15px;
+    color: #eee;
+    font-size: clamp(24px, 5vw, 38px);
+    letter-spacing: 5px;
+    margin: 10px 0 20px;
+    text-shadow: 0 0 15px #ff0000;
 }
 
 p {
-    font-size: 16px;
-    color: #cbd5e1;
-    line-height: 1.7;
-    margin-bottom: 30px;
+    color: #a99b9b;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 35px;
 }
 
 a {
     display: inline-block;
-    background: #2563eb;
     color: white;
+    background: #850000;
+    padding: 15px 35px;
     text-decoration: none;
-    padding: 14px 30px;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: 0.3s;
+    border: 1px solid #ff2424;
+    letter-spacing: 2px;
+    transition: .3s;
+    box-shadow: 0 0 20px #600000;
 }
 
 a:hover {
-    background: #1d4ed8;
-    transform: translateY(-3px);
+    background: #d00000;
+    box-shadow: 0 0 35px red;
+    transform: scale(1.06);
 }
 
-.code {
-    margin-top: 35px;
-    color: #94a3b8;
-    font-size: 13px;
+.small {
+    color: #655454;
+    font-size: 12px;
+    margin-top: 40px;
+    letter-spacing: 3px;
 }
 
-@media(max-width: 600px) {
-    .error {
-        font-size: 100px;
-    }
-    h1 {
-        font-size: 25px;
-    }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); }
+    92% { transform: translate(-3px, 2px); }
+    94% { transform: translate(3px, -2px); }
+    96% { transform: translate(-2px, 0); }
+}
+
+@media(max-width: 500px) {
+    h1 { letter-spacing: 2px; }
+    p { font-size: 13px; }
 }
 </style>
 </head>
+
 <body>
 
 <div class="container">
+
+    <div class="ghost">👻</div>
+
     <div class="error">404</div>
 
-    <h1>Page Not Found!</h1>
+    <h1>YOU ARE LOST...</h1>
 
     <p>
-        Oops! The page you're looking for
-        doesn't exist or has been moved.
+        Something is watching you.<br>
+        The page you are looking for has disappeared
+        into the darkness.
     </p>
 
-    <a href="/">Back to Home</a>
+    <a href="/">ESCAPE TO HOME</a>
 
-    <div class="code">
-        Error Code: 404 | Page Not Found
+    <div class="small">
+        ERROR 404 — THE PAGE IS HAUNTED
     </div>
+
 </div>
 
 </body>
